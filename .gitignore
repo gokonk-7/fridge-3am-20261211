@@ -1,0 +1,11 @@
+kit/
+kit.zip
+competition.json
+requirements.json
+__pycache__/
+*.pyc
+media-generation-*.png
+prompt.txt
+muse-usage.jsonl
+bundle.tar.gz
+SUBMIT.md
