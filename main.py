@@ -71,6 +71,11 @@ def main():
         return 1
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     shutil.copyfile(SOURCE, OUTPUT)
+    # Confirm the copy landed whole before claiming success.
+    out_width, out_height, out_size = validate(OUTPUT)
+    if (out_width, out_height, out_size) != (width, height, size):
+        print("error: copied entry does not match the source image", file=sys.stderr)
+        return 1
     print(f"Wrote {OUTPUT} ({width}x{height}, {size} bytes)")
     return 0
 
